@@ -85,8 +85,14 @@ figure{margin:0;display:grid;gap:12px;align-content:start}figcaption{font-size:1
 svg.uc{display:block;width:100%;min-width:680px;max-width:980px;margin:auto;font:600 15px Sarabun,sans-serif}
 @media(max-width:900px){.hg,.two{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 @media(max-width:600px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:1fr 1fr}.sw div:first-child{grid-column:1/-1}}
-.top{background:var(--pink);color:#fff;padding-block:20px}.top b{font:600 24px Kanit,Sarabun,sans-serif}</style></head><body>
-<header class="band top"><b>EventCrew</b><p>Connects students who speak foreign languages with event agencies.</p></header>
+.top{background:var(--pink);color:#fff;padding-block:20px}.top b{font:600 24px Kanit,Sarabun,sans-serif}.q{font-size:clamp(25px,3vw,32px);line-height:1.15;margin-bottom:6px}
+.real{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:start}.app{box-shadow:0 0 0 1px var(--line)}.app .btn{justify-content:center}
+.phone{border-radius:26px;overflow:hidden}.hd{background:var(--pink);color:#fff;margin:-20px -20px 0;padding:24px 20px;display:grid;gap:6px;justify-items:start}.hd b{font:600 28px/1.15 Kanit,sans-serif}
+.desk .badges{grid-template-columns:repeat(4,minmax(0,1fr))}.real .scroll{padding:1px}.desk{min-width:620px;padding:24px;gap:20px}.ttl{font:600 21px Kanit,sans-serif}
+@media(max-width:900px){.real{grid-template-columns:minmax(0,1fr)}.phone{max-width:360px}}
+.top nav{margin-top:8px;gap:4px 20px}.top nav a{text-decoration:none}.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+</style></head><body>
+<header class="band top"><b>EventCrew</b><p>Connects students who speak foreign languages with event agencies.</p><nav aria-label="Project pages"><a href="../">Home</a><a href="../use-case/">Use cases</a><a href="../wireframe/">Wireframes</a><a href="../design-system/" aria-current="page">Design system</a><a href="../impact/">Impact</a></nav></header>
 <main><section class="band stackv" id="system">
 <h1>The design system borrows from the event badge</h1>
 <div class="sw"><div style="background:#d6136b;color:#fff"><b>Lanyard pink</b>#D6136B<br>Brand, main action</div><div style="background:#1d1420;color:#fff"><b>Backstage</b>#1D1420<br>Text, selected</div><div style="background:#ffd23f;color:#1d1420"><b>Spotlight</b>#FFD23F<br>Invite</div><div style="background:#0b7570;color:#fff"><b>Free teal</b>#0B7570<br>Free, accepted</div><div style="background:#fdeaf2;color:#1d1420"><b>Blush</b>#FDEAF2<br>Panels, badges</div></div>
@@ -101,13 +107,21 @@ svg.uc{display:block;width:100%;min-width:680px;max-width:980px;margin:auto;font
 <div class="comp"><span class="fld">Chinese ▾</span><span class="fld" style="border-color:var(--pinkt)">14–16 Jan 2027</span></div>
 <div style="width:150px" id="one"></div>
 <ul><li>Use one yellow button per screen, only for inviting.</li><li>Always write the status in words. Never show it by colour alone.</li><li>Name the action on the button: “Invite 3 students”, not “Submit”.</li></ul></div></div>
+<div><h2 class="q">The system on real screens</h2><p>Two wireframes with colour and type added.</p></div>
+<div class="real"><figure><div class="app phone"><div class="hd"><span class="tag y">New invite</span><b>Food trade fair</b>Bangkok, 14–16 January 2027</div>
+<dl><div><dt>Hours</dt><dd>09:00–18:00</dd></div><div><dt>Work</dt><dd>Chinese booth interpreter</dd></div><div><dt>Pay</dt><dd>1,200 baht a day</dd></div></dl>
+<p><b>Siam Expo Agency</b><br><small>✓ Checked · 4.6 / 5 from students</small></p><span class="btn">Accept</span><span class="btn o">Decline</span></div><figcaption><b>Student: answer an invite</b>Pink marks the main action. The yellow tag matches the agency’s invite button.</figcaption></figure>
+<figure><div class="scroll"><div class="app desk"><div class="row"><b class="ttl">4 students are free on all 3 days</b><small>Food trade fair, 14–16 January 2027</small></div>
+<div class="comp"><span class="fld">Chinese ▾</span><span class="fld">HSK 4 or higher ▾</span></div><div class="badges" id="crew"></div>
+<div class="row"><span>3 selected</span><span class="btn y">Invite 3 students</span></div></div></div><figcaption><b>Agency: search and invite</b>Each student is an event badge. Teal and a tick mean selected, and the only yellow button sends the invites.</figcaption></figure></div>
 </section></main>
 <script>{
 const $=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('en-US');
 const face=(s,h)=>`<svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ffd23f"/><path d="M8 42a16 13 0 0 1 32 0 24 24 0 0 1-32 0" fill="#d6136b"/><path d="${h?'M12 34V20a12 12 0 0 1 24 0v14z':'M14 22a10 11 0 0 1 20 0z'}" fill="#1d1420"/><circle cx="24" cy="23" r="8.5" fill="${s}"/><path d="M15 20q9-1 12-6 2 5 6 6a9 9 0 0 0-18 0" fill="#1d1420"/></svg>`;
 const S=[['Ploy',{Chinese:'HSK 5',English:'B2'},[14,15,16],1],['Beam',{Chinese:'HSK 4'},[14,16],0],['Mind',{Japanese:'N2',English:'C1'},[14,15],1],['Non',{Korean:'TOPIK 4',Chinese:'HSK 4'},[14,15],0],['Fah',{English:'C1',Korean:'TOPIK 5'},[15,16],1],['Tan',{Japanese:'N3'},[14,16],0],['Mew',{Chinese:'HSK 6'},[14,16],1],['Ice',{English:'B2',Japanese:'N2'},[14,16],0]];
-const card=(s,l,on)=>`<div class="badge ${on?'on':''}">${face(['#f2c79c','#d9a273','#e8b888'][s[0].length%3],s[3])}<b>${s[0]}</b>${l} ${s[1][l]}<br><i>${on?'✓ Invited':'Free'}</i></div>`;
+const card=(s,l,on)=>`<div class="badge ${on?'on':''}">${face(['#f2c79c','#d9a273','#e8b888'][s[0].length%3],s[3])}<b>${s[0]}</b>${l} ${s[1][l]}<br><i>${on||'Free'}</i></div>`;
 $('sp').innerHTML=[4,8,16,24,48].map(x=>`<span><i style="width:${x}px"></i>${x}</span>`).join('');
-$('one').innerHTML=card(S[0],'Chinese',true);
+$('one').innerHTML=card(S[0],'Chinese','✓ Invited');
+$('crew').innerHTML=[S[0],S[6],S[1],S[3]].map((s,i)=>card(s,'Chinese',i<3&&'✓ Selected')).join('');
 }</script>
 </body></html>

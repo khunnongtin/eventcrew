@@ -85,34 +85,36 @@ figure{margin:0;display:grid;gap:12px;align-content:start}figcaption{font-size:1
 svg.uc{display:block;width:100%;min-width:680px;max-width:980px;margin:auto;font:600 15px Sarabun,sans-serif}
 @media(max-width:900px){.hg,.two{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 @media(max-width:600px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:1fr 1fr}.sw div:first-child{grid-column:1/-1}}
-.top{background:var(--pink);color:#fff;padding-block:20px}.top b{font:600 24px Kanit,Sarabun,sans-serif}</style></head><body>
-<header class="band top"><b>EventCrew</b><p>Connects students who speak foreign languages with event agencies.</p></header>
-<main><section class="band stackv" id="impact">
-<h1>In year one, 500 students could earn 5.4 million baht</h1>
-<p>This is a forecast for a first year in Bangkok, not a result. Half of the pay is counted as new, because some students would have found the same work on Facebook anyway.</p>
+.top{background:var(--pink);color:#fff;padding-block:20px}.top b{font:600 24px Kanit,Sarabun,sans-serif}.q{font-size:clamp(25px,3vw,32px);line-height:1.15}h3{font-size:19px;margin-bottom:6px}
+.zoom{display:grid;gap:6px}.zoom .bar span{color:var(--ink)}.zoom .bar .m{background:#0b7570;color:#fff}.zoom .bar .e{background:var(--pink)}
+#even dt{flex:1 0 42%}#chart{display:block;width:100%;min-width:480px;font:600 14px Sarabun,sans-serif}
+.tryit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:start}#sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+.live{position:sticky;top:16px;background:var(--soft);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+@media(max-width:900px){.tryit{grid-template-columns:minmax(0,1fr);gap:20px}.live{order:-1;top:0;padding:12px 16px;border-radius:0 0 16px 16px;z-index:1}.live dl div{padding:4px 0;font-size:15px}}
+@media(max-width:600px){#sliders{grid-template-columns:minmax(0,1fr)}}
+.top nav{margin-top:8px;gap:4px 20px}.top nav a{text-decoration:none}.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+</style></head><body>
+<header class="band top"><b>EventCrew</b><p>Connects students who speak foreign languages with event agencies.</p><nav aria-label="Project pages"><a href="../">Home</a><a href="../use-case/">Use cases</a><a href="../wireframe/">Wireframes</a><a href="../design-system/">Design system</a><a href="../impact/" aria-current="page">Impact</a></nav></header>
+<main><section class="band stackv" id="impact" style="gap:clamp(40px,5vw,64px)">
+<div class="stackv" style="gap:16px"><h1>In year one, 500 students could earn 5.4 million baht</h1>
+<p>This is a forecast for a first year in Bangkok, not a result. Half of the pay is counted as new, because some students would have found the same work on Facebook anyway.</p></div>
 <div class="big" id="big"></div>
-<div class="two">
-<div><h2>What the forecast assumes</h2><p class="s">Move a slider and the results, market share and break-even point update. The headline and the written explanations use the starting values.</p><div id="sliders"></div></div>
-<div class="stackv">
-<div><h2>Social impact: each student</h2><dl id="stu"></dl></div>
-<div><h2>Business impact: each event, for the agency</h2><dl id="age"></dl><p class="s" id="verdict" style="margin-top:8px"></p></div>
-<div><h2>Business impact: EventCrew</h2><dl id="own"></dl></div>
-</div></div>
-<div class="two">
-<div class="stackv" style="gap:12px"><h2>Market size and expected share</h2><dl id="mkt"></dl>
-<p class="s">Index Creative Village, a large Thai event company, valued the industry at 14,000 million baht for 2025. The president of the industry’s association expected 20,000 million. We use the lower figure. The two percentages are our assumptions, so the share is an estimate to test with agencies.</p></div>
-<div class="stackv" style="gap:12px"><h2>Operating cost per month</h2><dl id="cost"></dl>
-<p class="s">The founders build the website and take no pay in year one. Student pay goes directly from agency to student, so it is not our cost.</p></div>
-</div>
-<div class="stackv" style="gap:12px"><h2>What it takes to break even</h2><dl id="even"></dl>
-<p class="s">Break-even events = yearly operating cost ÷ fee per event. At the starting values: 276,000 ÷ 900 = 307 events, 7 more than we plan for year one.</p></div>
-<div class="stackv" style="gap:10px"><h2>Where the agency’s five hours come from</h2>
-<p class="s">Coordinator hours to staff one event. These are our estimates; the test described below will replace them.</p>
-<div><small>Facebook today: 6 hours</small><div class="bar"><span style="width:16.7%">Post 1</span><span style="width:41.6%">Answer messages 2.5</span><span style="width:25%">Check language 1.5</span><span style="width:16.7%">Confirm 1</span></div></div>
-<div><small>EventCrew: 1 hour</small><div class="bar n" style="width:16.7%"><span style="width:100%">1 hour</span></div></div>
-</div>
-<div class="stackv" style="gap:12px"><h2>How sure are we about 1 hour?</h2>
+<section class="stackv" id="market"><h2 class="q">How big is the market, and what share do we expect?</h2>
+<p id="a-mkt"></p>
+<div class="zoom"><small>Thai event industry, 2025</small><div class="bar" id="b1"></div><small id="l1"></small>
+<small style="margin-top:14px">Our market: language staff at Bangkok events</small><div class="bar" id="b2"></div><small id="l2"></small></div>
+<div class="two"><dl id="mkt"></dl><p class="s">Index Creative Village, a large Thai event company, valued the industry at 14,000 million baht for 2025. The president of the industry’s association expected 20,000 million. We use the lower figure. The Bangkok and language staff percentages are our assumptions, so the share is an estimate to test with agencies.</p></div></section>
+<section class="stackv" id="breakeven"><h2 class="q">What does it cost to run, and when do we break even?</h2>
+<p id="a-even"></p>
+<div class="two"><div class="stackv"><figure><div class="scroll"><svg id="chart" viewBox="0 0 560 330" role="img" aria-label="Line chart of yearly fee income against yearly operating cost. The table beside it gives the same numbers."></svg></div><figcaption class="s" id="read"></figcaption></figure>
+<div><h3>Break-even</h3><dl id="even"></dl><p class="s" style="margin-top:8px">Break-even events = yearly operating cost ÷ fee per event.</p></div></div>
+<div><h3>Operating cost per month</h3><dl id="cost"></dl><p class="s" style="margin-top:8px">The founders build the website and take no pay in year one. Student pay goes directly from agency to student, so it is not our cost.</p></div></div></section>
+<section class="stackv" id="hour"><h2 class="q">How can we be sure about 1 hour?</h2>
 <p>We are not sure yet. One hour is a target for a crew of five, and we will test it before we promise it. It counts the coordinator’s own work, not the time spent waiting for students to reply.</p>
+<div class="stackv" style="gap:10px">
+<div><small>Facebook today: 6 hours (our estimate)</small><div class="bar"><span style="width:16.7%">Post 1</span><span style="width:41.6%">Answer messages 2.5</span><span style="width:25%">Check language 1.5</span><span style="width:16.7%">Confirm 1</span></div></div>
+<div><small>EventCrew: 1 hour (our target)</small><div class="bar n" style="width:16.7%"><span style="width:100%">1 hour</span></div></div></div>
 <div class="two"><dl>
 <div><dt>Create the event<br><small>One form: dates, language, level, pay</small></dt><dd>15 min</dd></div>
 <div><dt>Check profiles<br><small>About 10 students at 1.5 minutes each. Language proof is already checked by an admin</small></dt><dd>15 min</dd></div>
@@ -120,47 +122,87 @@ svg.uc{display:block;width:100%;min-width:680px;max-width:980px;margin:auto;font
 <div><dt>Confirm the crew<br><small>5 students at 4 minutes each</small></dt><dd>20 min</dd></div>
 <div class="sum"><dt>Total</dt><dd>60 min</dd></div></dl>
 <ul>
-<li><b>What similar tools report.</b> Workstaff says one staffing agency cut its planning time by 70%. Nowsta says a caterer cut scheduling time by over 66%. These are the sellers’ own claims. The same cut would take our 6 hours to about 2, so 1 hour is more ambitious than both.</li>
-<li><b>If it takes 2 hours instead.</b> The agency saves 4 hours, worth 600 baht. With 300 baht from fewer no-shows, that exactly covers our 900 baht fee. Above 2 hours, we must lower the fee.</li>
 <li><b>How we will test it.</b> Five agency coordinators each staff one sample event in their usual way and one with our prototype, and we time both. We keep the claim only if the middle result is 60 minutes or less.</li>
-</ul></div></div>
-<div class="two"><div class="stackv" style="gap:12px"><h2>Do the numbers make sense?</h2><ul>
-<li><b>Size of the problem.</b> About 174,000 Thai graduates aged 20–24 were unemployed in Q2 2026, according to Kasikorn Research Center. 500 students is 0.3% of that number. EventCrew is a first step into work, not a cure for unemployment.</li>
-<li><b>Enough events.</b> Thailand hosted 132 international exhibitions in 2025. Our 300 events must therefore also include conferences, product launches and company trips.</li>
-<li><b>Fair pay.</b> 1,200 baht is three times Bangkok’s 400 baht daily minimum wage (set in July 2025). It is also below the 2,000 baht and up that one event agency lists for professional booth interpreters, so it is a careful figure for students.</li>
-</ul></div>
-<div class="stackv" style="gap:12px"><h2>What to measure after launch</h2><ul>
-<li>Hours an agency spends per event. Target: from 6 to 1.</li>
+<li><b>If it takes 2 hours instead.</b> The agency saves 4 hours, worth 600 baht. With 300 baht from fewer no-shows, that exactly covers our 900 baht fee. Above 2 hours, we must lower the fee.</li>
+<li><b>What similar tools report.</b> Workstaff says one staffing agency cut its planning time by 70%. Nowsta says a caterer cut scheduling time by over 66%. These are the sellers’ own claims. The same cut would take our 6 hours to about 2, so 1 hour is more ambitious than both.</li>
+</ul></div></section>
+<section class="stackv" id="who"><h2 class="q">Who gains, and how much?</h2>
+<div class="two"><div><h3>Each student, in a year</h3><dl id="stu"></dl></div>
+<div><h3>Each event, for the agency</h3><dl id="age"></dl><p class="s" id="verdict" style="margin-top:8px"></p></div></div></section>
+<section class="stackv" id="try"><h2 class="q">Try other numbers</h2>
+<p>Every input below is ours to defend. Move a slider and the tables and charts on this page update. Written explanations use the starting values.</p>
+<div class="tryit"><div id="sliders"></div><div class="live"><h3>Result</h3><dl id="live"></dl></div></div></section>
+<section class="stackv" id="sources"><h2 class="q">Where the numbers come from</h2>
+<div class="scroll"><table><thead><tr><th>Figure</th><th>How we use it</th><th>Source</th></tr></thead><tbody>
+<tr><td>14,000 million baht event industry, 2025</td><td>Starting point for market size</td><td><a href="https://www.nationthailand.com/business/trading-investment/40048480">The Nation</a></td></tr>
+<tr><td>20,000 million baht, association estimate</td><td>Shows that our starting point is careful</td><td><a href="https://www.thansettakij.com/business/tourism/642855">Thansettakij (Thai)</a></td></tr>
+<tr><td>132 international exhibitions in 2025</td><td>Too few for 300 events, so we also need conferences, product launches and company trips</td><td><a href="https://www.ttgmice.com/?p=67477">TTG MICE</a></td></tr>
+<tr><td>400 baht minimum daily wage in Bangkok</td><td>Our 1,200 baht a day is three times this</td><td><a href="https://www.dlapiper.com/en-pt/insights/publications/2025/07/thailand-increases-minimum-wage-across-all-provinces">DLA Piper</a></td></tr>
+<tr><td>2,xxx to 6,xxx baht a day for a booth interpreter</td><td>Our 1,200 baht is lower, a careful figure for students</td><td><a href="https://www.mahanakhonglobal.co.th/pretty-mc-interpreter-agency/">Mahanakhon Global (Thai)</a></td></tr>
+<tr><td>174,000 unemployed graduates aged 20–24, Q2 2026</td><td>500 students is 0.3% of this. EventCrew is a first step into work, not a cure</td><td><a href="https://www.nationthailand.com/business/economy/40071988">The Nation</a></td></tr>
+<tr><td>$20 and $25 a month for hosting and database</td><td>Operating cost</td><td><a href="https://vercel.com/docs/plans/pro-plan">Vercel</a>, <a href="https://supabase.com/pricing">Supabase</a></td></tr>
+<tr><td>66% and 70% less planning time</td><td>Check on the 1 hour target</td><td><a href="https://nowsta.com/?p=5940">Nowsta</a>, <a href="https://workstaff.app/customer-story-staff-personnel">Workstaff</a></td></tr>
+</tbody></table></div>
+<div class="two"><p>Everything else is our assumption, marked as such beside each number. After launch we will replace assumptions with what we measure.</p>
+<ul><li>Hours an agency spends per event. Target: from 6 to 1.</li>
 <li>No-shows. Target: from 10% to 5% of booked staff.</li>
 <li>Agencies checked by an admin before they can invite. Target: 100%.</li>
-<li>Students with a first work record and review. Target: 500.</li></ul>
-<p class="s">Sources: <a href="https://www.nationthailand.com/business/economy/40071988">The Nation, graduates</a> · <a href="https://www.ttgmice.com/?p=67477">TTG MICE, exhibitions</a> · <a href="https://www.mahanakhonglobal.co.th/pretty-mc-interpreter-agency/">Mahanakhon Global, interpreter prices</a> · <a href="https://www.dlapiper.com/en-pt/insights/publications/2025/07/thailand-increases-minimum-wage-across-all-provinces">DLA Piper, minimum wage</a>. <a href="https://www.nationthailand.com/business/trading-investment/40048480">The Nation, event industry value</a> · <a href="https://www.thansettakij.com/business/tourism/642855">Thansettakij, association estimate (Thai)</a> · <a href="https://vercel.com/docs/plans/pro-plan">Vercel</a> and <a href="https://supabase.com/pricing">Supabase</a> prices · <a href="https://workstaff.app/customer-story-staff-personnel">Workstaff</a> and <a href="https://nowsta.com/?p=5940">Nowsta</a> customer stories. Everything else is our assumption.</p></div></div>
+<li>Students with a first work record and review. Target: 500.</li></ul></div></section>
 </section></main>
 <script>{
 const $=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('en-US');
 const face=(s,h)=>`<svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ffd23f"/><path d="M8 42a16 13 0 0 1 32 0 24 24 0 0 1-32 0" fill="#d6136b"/><path d="${h?'M12 34V20a12 12 0 0 1 24 0v14z':'M14 22a10 11 0 0 1 20 0z'}" fill="#1d1420"/><circle cx="24" cy="23" r="8.5" fill="${s}"/><path d="M15 20q9-1 12-6 2 5 6 6a9 9 0 0 0-18 0" fill="#1d1420"/></svg>`;
-const R=[['a','Agencies using EventCrew',5,100,5,30,'','Our target: signing two or three agencies a month'],['e','Events per agency a year',2,30,1,10,'','Assumption: just under one a month. Ask agencies to confirm'],['c','Language staff per event',1,15,1,5,'','Assumption: one small crew for a trade fair. Ask agencies to confirm'],['d','Days per event',1,6,1,3,'','Assumption: a typical trade fair'],['p','Pay per day',500,2500,50,1200,' baht','Assumption: three times the minimum wage'],['w','Days one student works a year',3,30,1,9,'','Three events of three days'],['x','Work that is truly new',0,100,5,50,'%','Assumption: the rest would happen through Facebook'],['h','Hours saved per event',0,6,.5,5,'','Estimate: 6 hours today minus a 1 hour target, explained below'],['f','EventCrew fee, on top of pay',0,15,1,5,'%','Our price, paid by the agency'],['k','Event spending that is in Bangkok',10,100,5,50,'%','Assumption: no published figure found'],['g','Event budget spent on language staff',1,10,.5,3,'%','Assumption: no published figure found']];
+const R=[['a','Agencies using EventCrew',5,100,5,30,'','Our target: signing two or three agencies a month'],['e','Events per agency a year',2,30,1,10,'','Assumption: just under one a month. Ask agencies to confirm'],['c','Language staff per event',1,15,1,5,'','Assumption: one small crew for a trade fair. Ask agencies to confirm'],['d','Days per event',1,6,1,3,'','Assumption: a typical trade fair'],['p','Pay per day',500,2500,50,1200,' baht','Assumption: three times the minimum wage'],['w','Days one student works a year',3,30,1,9,'','Three events of three days'],['x','Work that is truly new',0,100,5,50,'%','Assumption: the rest would happen through Facebook'],['h','Hours saved per event',0,6,.5,5,'','Estimate: 6 hours today minus a 1 hour target, explained above'],['f','EventCrew fee, on top of pay',0,15,1,5,'%','Our price, paid by the agency'],['k','Event spending that is in Bangkok',10,100,5,50,'%','Assumption: no published figure found'],['g','Event budget spent on language staff',1,10,.5,3,'%','Assumption: no published figure found']];
 $('sliders').innerHTML=R.map(r=>`<div class="sl"><label for="r-${r[0]}">${r[1]}</label><output id="o-${r[0]}" for="r-${r[0]}"></output><input type="range" id="r-${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${r[5]}"><small>${r[7]}</small></div>`).join('');
 const C=[['Hosting and database',1600,'Vercel Pro $20 + Supabase Pro $25, at about 34 baht per dollar'],['Domain, email and text messages',1400,'Assumption'],['Part-time admin',12000,'Assumption: 80 hours at 150 baht, to check accounts and certificates'],['Visiting and signing agencies',5000,'Assumption'],['Accounting and legal',3000,'Assumption']],F=25000;
 const rows=a=>a.map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 function calc(){
  const v={};R.forEach(r=>{v[r[0]]=+$('r-'+r[0]).value;$('o-'+r[0]).textContent=v[r[0]].toLocaleString('en-US')+r[6]});
  const ev=v.a*v.e,sd=ev*v.c*v.d,pay=sd*v.p,st=sd/v.w,x=v.x/100;
- const m=y=>y>=1e6?(y/1e6).toFixed(1)+'M':n(y);
+ const m=y=>y>=1e6?+(y/1e6).toFixed(1)+'M':n(y);
  $('big').innerHTML=[[m(pay)+' baht',`paid to ${n(st)} students, of which ${m(pay*x)} is new income`],[n(sd*8)+' hours',`of work experience, of which ${n(sd*8*x)} is new`],[n(ev*v.h)+' hours',`of hiring work saved across ${n(ev)} events`]].map(b=>`<div><b>${b[0]}</b>${b[1]}</div>`).join('');
  $('stu').innerHTML=rows([['Paid work a year',n(v.w)+' days'],['Experience for a CV (8 hours a day)',n(v.w*8)+' hours'],['Income a year',n(v.w*v.p)+' baht'],['Same income at minimum wage would take',n(v.w*v.p/400)+' days']]);
  const t=v.h*150,ns=v.c*.05*v.p,fee=v.c*v.d*v.p*v.f/100,net=t+ns-fee;
  $('age').innerHTML=rows([[`Time saved: ${v.h} hours × 150 baht`,'+'+n(t)+' baht'],['Fewer no-shows: 10% to 5% of staff, one day’s pay each','+'+n(ns)+' baht'],[`Fee: ${v.f}% of ${n(v.c*v.d*v.p)} baht pay`,'−'+n(fee)+' baht'],['Left for the agency',(net<0?'−':'+')+n(Math.abs(net))+' baht','sum']]);
  const be=Math.max(0,(fee-ns)/150);
  $('verdict').textContent=(net>0?'The agency gains a little money, so speed and trust must be the main selling points. ':net<0?'At this fee the agency loses money. Lower the fee or save more time. ':'The agency breaks even. ')+`It breaks even at ${+be.toFixed(1)} saved hours per event.`;
- $('own').innerHTML=rows([['Fee income a year',n(ev*fee)+' baht'],['Per month',n(ev*fee/12)+' baht']]);
  const M=14e9,sam=M*v.k/100*v.g/100,sp=y=>(y/sam*100).toFixed(1)+'%';
  $('mkt').innerHTML=rows([['Thai event industry, 2025','14,000M baht'],[`Spent in Bangkok (${v.k}%)`,n(M*v.k/1e8)+'M baht'],[`Spent on language staff (${v.g}%): our market`,m(sam)+' baht'],['Student pay through EventCrew in year one',m(pay)+' baht'],['Expected market share',sp(pay),'sum']]);
+ const mk=v.k*v.g/100,es=Math.min(100,pay/sam*100);
+ $('b1').innerHTML=`<span class="m" style="width:${mk}%"></span><span style="width:${v.k-mk}%">Other Bangkok events</span>${v.k<100?`<span style="width:${100-v.k}%">Outside Bangkok</span>`:''}`;
+ $('l1').textContent=`Our market is the teal part: ${+mk.toFixed(2)}% of the industry`;
+ $('b2').innerHTML=`<span class="e" style="width:${es}%"></span><span class="m" style="width:${100-es}%">${m(sam)} baht</span>`;
+ $('l2').textContent=`EventCrew in year one is the pink part: ${sp(pay)} of our market`;
+ $('a-mkt').innerHTML=`Our market is about <b>${m(sam)} baht a year</b>. We expect a <b>${sp(pay)} share</b> in year one.`;
  const cost=C.reduce((s,c)=>s+c[1],0),yr=cost*12,inc=ev*fee,left=inc-yr;
  $('cost').innerHTML=rows([...C.map(c=>[c[0]+'<br><small>'+c[2]+'</small>',n(c[1])+' baht']),['Total per month',n(cost)+' baht','sum'],['Total per year',n(yr)+' baht']]);
- const need=y=>{const q=Math.ceil(y/fee);return[n(q)+' events',Math.ceil(q/v.e)+' agencies',sp(q*v.c*v.d*v.p)+' of the market'].join(', ')};
- $('even').innerHTML=rows([['Fee income in year one',n(inc)+' baht'],['Operating cost in year one','−'+n(yr)+' baht'],[left<0?'Loss':'Profit',(left<0?'−':'+')+n(Math.abs(left))+' baht','sum'],...(fee?[['To break even',need(yr)],[`To also pay one founder ${n(F)} baht a month`,need(yr+F*12)]]:[['To break even','Not possible without a fee']])]);
+ const q1=fee?Math.ceil(yr/fee):0,q2=fee?Math.ceil((yr+F*12)/fee):0;
+ const need=q=>[n(q)+' events',Math.ceil(q/v.e)+' agencies',sp(q*v.c*v.d*v.p)+' of the market'].join(', ');
+ const net1=(left<0?'−':'+')+n(Math.abs(left))+' baht',lab=left<0?'Loss':'Profit';
+ $('even').innerHTML=rows([['Fee income in year one',n(inc)+' baht'],['Operating cost in year one','−'+n(yr)+' baht'],[lab,net1,'sum'],...(fee?[['To break even',need(q1)],[`To also pay one founder ${n(F)} baht a month`,need(q2)]]:[['To break even','Not possible without a fee']])]);
+ $('a-even').innerHTML=`Running EventCrew costs <b>${n(cost)} baht a month</b>. `+(fee?`We break even at <b>${n(q1)} events a year</b>, and we plan for ${n(ev)}.`:'Without a fee we never break even.');
+ $('live').innerHTML=rows([['Paid to students',m(pay)+' baht'],['Market share',sp(pay)],['Agency, per event',(net<0?'−':'+')+n(Math.abs(net))+' baht'],['Break-even',fee?n(q1)+' events':'Never'],[lab+' in year one',net1,'sum']]);
+ draw(ev,fee,yr,q1,q2);
 }
+let hov=()=>{};
+function draw(ev,fee,yr,q1,q2){
+ const X=Math.max(ev,q2)*1.17,Y=Math.max(yr+F*12,fee*X)*1.06,x=q=>10+q/X*540,y=b=>290-b/Y*270,full=yr+F*12;
+ const seg=(a,b,c,d,st)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${st}/>`,tx=(a,b,t,at='')=>`<text x="${a}" y="${b}" fill="var(--ink)" ${at}>${t}</text>`;
+ const dot=(q,b,c)=>`<circle cx="${x(q)}" cy="${y(b)}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`+tx(x(q)+10,y(b)+20,n(q)+' events');
+ $('chart').innerHTML=seg(10,290,550,290,'stroke="var(--line)" stroke-width="1"')
+ +seg(10,y(full),550,y(full),'stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"')+tx(10,y(full)-8,`Cost with one paid founder: ${n(full)} baht`)
+ +seg(10,y(yr),550,y(yr),'stroke="var(--ink)" stroke-width="2"')+tx(10,y(yr)-8,`Operating cost: ${n(yr)} baht`)
+ +seg(x(0),y(0),x(X),y(fee*X),'stroke="var(--pinkt)" stroke-width="2.5"')+tx(x(X)-4,Math.max(14,y(fee*X)-8),'Fee income','text-anchor="end"')
+ +seg(x(ev),y(fee*ev),x(ev),290,'stroke="var(--pinkt)" stroke-width="1.5" stroke-dasharray="2 4"')+tx(x(ev),310,`Our plan: ${n(ev)}`,'text-anchor="middle"')+tx(10,310,'0')+tx(550,310,'Events a year','text-anchor="end" style="font-weight:400"')
+ +(fee?dot(q1,yr,'var(--ink)')+dot(q2,full,'var(--mute)'):'')+`<line id="hair" y1="10" y2="290" stroke="var(--mute)" visibility="hidden"/>`;
+ const base=fee?'Dots mark break-even. Move over the chart to read any point.':'There is no break-even point without a fee.';
+ $('read').textContent=base;
+ hov=e=>{const h=$('hair'),r=$('chart').getBoundingClientRect(),q=e&&Math.round(((e.clientX-r.left)/r.width*560-10)/540*X);
+  if(!e||q<0||q>X){h.setAttribute('visibility','hidden');$('read').textContent=base;return}
+  h.setAttribute('x1',x(q));h.setAttribute('x2',x(q));h.setAttribute('visibility','visible');const d=q*fee-yr;
+  $('read').textContent=`At ${n(q)} events: fee income ${n(q*fee)} baht, ${d<0?'loss':'profit'} ${n(Math.abs(d))} baht`};
+}
+$('chart').onpointermove=e=>hov(e);$('chart').onpointerleave=()=>hov();
 $('sliders').oninput=calc;calc();
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>EventCrew: language students for event agencies</title>
+<meta name="description" content="EventCrew helps event agencies in Bangkok find students who speak the right language and are free on the right days.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1119);--ink:light-dark(#1d1420,#f8eef3);--soft:light-dark(#fdeaf2,#2a1a26);--line:light-dark(#d9c7d0,#4d3745);--mute:light-dark(#62525c,#c3adb8);--pink:#d6136b;--pinkt:light-dark(#c00f5f,#ff85b8);--yel:#ffd23f;--teal:light-dark(#0b7570,#5fd0c8);--w0:light-dark(#fff,#26222a);--w1:light-dark(#ececee,#37323c);--w2:light-dark(#c9c9ce,#5a5461);--wi:light-dark(#3a3a40,#e4e0e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,Sarabun,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:21px;line-height:1.25}
+p{margin:0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.stackv{display:grid;gap:24px}
+.scroll{overflow-x:auto}
+small,.s{font-size:14px;color:var(--mute)}
+button,input,.btn{font:600 16px Sarabun,sans-serif}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #1d1420}
+/* hero */
+.hero{background:var(--pink);color:#fff}
+.hero small,.hero .s{color:#fff}
+.hg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}nav a{padding:10px 0}
+.app{background:#fff;color:#1d1420;border-radius:16px;padding:20px;display:grid;gap:14px;color-scheme:light}
+.app small{color:#62525c}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:2px solid #d9c7d0;background:#fff;color:#1d1420;border-radius:99px;padding:0 16px}
+.pick button[aria-pressed=true]{background:#1d1420;border-color:#1d1420;color:#fff}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:178px;align-items:start}
+.badge{background:#fdeaf2;border-radius:10px;padding:0 10px 12px;text-align:center;font-size:14px;line-height:1.35}
+.badge:before{content:"";display:block;width:16px;height:22px;margin:0 auto 10px;background:#d6136b;border-radius:0 0 3px 3px}
+.badge b{display:block;font-size:16px}
+.badge i{font-style:normal;display:inline-block;margin-top:8px;padding:2px 8px;border-radius:99px;background:#fff}
+.badge.on i{background:#0b7570;color:#fff}
+.face{width:48px;height:48px;display:block;margin:0 auto 6px}
+.go{background:#ffd23f;color:#1d1420;border:0;border-radius:10px;padding:0 22px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* impact */
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-block:2px solid var(--ink);padding-block:24px}
+.big b{display:block;font:600 clamp(34px,4.6vw,54px)/1.05 Kanit,sans-serif;color:var(--pinkt)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sl output{font-weight:700}.sl small{grid-column:1/-1}
+.sl input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--pink);margin:0}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}dt{flex:1}dd{margin:0;font-weight:700;text-align:right}
+dl .sum{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+.bar{display:flex;height:40px;gap:2px;font-size:14px;font-weight:600}
+.bar span{display:grid;place-items:center;background:var(--w1);color:var(--ink);overflow:hidden}
+.bar.n span{background:var(--pink);color:#fff}
+ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:72ch}
+/* wire */
+.soft{background:var(--soft)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+figure{margin:0;display:grid;gap:12px;align-content:start}figcaption{font-size:15px}figcaption b{display:block;font-size:17px}
+.w{background:var(--w0);color:var(--wi);border:2px solid var(--wi);font-size:14px;line-height:1.35}
+.ph{border-radius:26px;padding:22px 16px 16px;display:grid;gap:12px;align-content:start;min-height:500px;grid-template-rows:auto auto 1fr auto auto}
+.ph.f{grid-template-rows:none}
+.w b.t{font-size:18px}
+.wb{border:2px solid var(--wi);border-radius:6px;padding:10px;text-align:center;font-weight:700}.wb.p{background:var(--wi);color:var(--w0)}
+.box{border:1.5px solid var(--w2);border-radius:6px;padding:10px}
+.img{background:linear-gradient(to top right,transparent 49%,var(--w2) 49.5% 50.5%,transparent 51%),linear-gradient(to bottom right,transparent 49%,var(--w2) 49.5% 50.5%,transparent 51%),var(--w1);border:1.5px solid var(--w2)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;align-content:start}
+.cal span{padding:7px 0;border-radius:4px}.cal .d{background:var(--w1)}.cal .y{background:var(--wi);color:var(--w0);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1.5px solid var(--w2);padding-top:10px}
+.dk{min-width:660px;border-radius:8px}
+.dk>header{display:flex;gap:20px;padding:12px 16px;border-bottom:1.5px solid var(--w2)}.dk>header b{margin-right:auto}
+.dk>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:16px}
+.col{display:grid;gap:10px;align-content:start}
+.li{display:grid;grid-template-columns:20px 34px 1fr 1fr 90px;gap:10px;align-items:center;border-bottom:1.5px solid var(--w1);padding:8px 0}
+.li .img{height:34px;border-radius:50%}.ck{width:18px;height:18px;border:2px solid var(--wi);border-radius:3px}.ck.on{background:var(--wi)}
+/* system */
+.sw{display:grid;grid-template-columns:3fr 2fr 1fr 1fr 2fr;gap:0}
+.sw div{padding:64px 14px 14px;font-size:14px;line-height:1.35}.sw b{display:block;font-size:16px}
+.type{display:grid;gap:12px}.type div{border-bottom:1px solid var(--line);padding-bottom:10px}
+.comp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--pink);color:#fff}
+.btn.y{background:var(--yel);color:#1d1420}.btn.o{background:none;border:2px solid var(--ink);color:var(--ink)}.btn.x{background:var(--w1);color:var(--mute)}
+.tag{padding:4px 12px;border-radius:99px;font-size:14px;font-weight:600;border:2px solid var(--line)}.tag.g{background:#0b7570;border-color:#0b7570;color:#fff}.tag.y{background:var(--yel);border-color:var(--yel);color:#1d1420}
+.fld{border:2px solid var(--line);border-radius:10px;padding:10px 14px;min-width:200px}
+.sp{display:flex;gap:14px;align-items:end;flex-wrap:wrap;font-size:14px}.sp i{display:block;background:var(--pink);height:28px;margin-bottom:4px}
+svg.uc{display:block;width:100%;min-width:680px;max-width:980px;margin:auto;font:600 15px Sarabun,sans-serif}
+@media(max-width:900px){.hg,.two{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:600px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:1fr 1fr}.sw div:first-child{grid-column:1/-1}}
+.top{background:var(--pink);color:#fff;padding-block:20px}.top b{font:600 24px Kanit,Sarabun,sans-serif}.q{font-size:clamp(25px,3vw,32px);line-height:1.15;margin-bottom:6px}
+.real{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:start}.app{box-shadow:0 0 0 1px var(--line)}.app .btn{justify-content:center}
+.phone{border-radius:26px;overflow:hidden}.hd{background:var(--pink);color:#fff;margin:-20px -20px 0;padding:24px 20px;display:grid;gap:6px;justify-items:start}.hd b{font:600 28px/1.15 Kanit,sans-serif}
+.desk{min-width:620px;padding:24px;gap:20px}.ttl{font:600 21px Kanit,sans-serif}
+@media(max-width:900px){.real{grid-template-columns:minmax(0,1fr)}.phone{max-width:360px}}
+.lead{font-size:19px}.hero h1{margin-bottom:16px}.pages{list-style:none;padding:0;max-width:none;gap:0}.pages a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}.pages b{font:600 24px/1.2 Kanit,sans-serif;color:var(--pinkt)}.pages a:hover b{text-decoration:underline}
+.hero .app{box-shadow:none}@media(max-width:600px){.pages a{grid-template-columns:minmax(0,1fr)}}
+.top nav{margin-top:8px;gap:4px 20px}.top nav a{text-decoration:none}.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+</style></head><body>
+<header class="band top"><b>EventCrew</b><p>Connects students who speak foreign languages with event agencies.</p><nav aria-label="Project pages"><a href="./" aria-current="page">Home</a><a href="./use-case/">Use cases</a><a href="./wireframe/">Wireframes</a><a href="./design-system/">Design system</a><a href="./impact/">Impact</a></nav></header>
+<main><section class="band hero"><div class="hg"><div><h1>Event staff who speak the language and are free that day</h1><p class="lead">Agencies in Bangkok see which students can work, with language skills checked by an admin.</p></div>
+<div class="app"><div class="row"><b>Food trade fair, 14–16 January 2027</b><small>Chinese, HSK 4 or higher</small></div><div class="badges" id="crew"></div></div></div></section>
+<section class="band two"><div class="stackv" style="gap:10px"><h2 class="q">The problem</h2><p>Agencies look for Chinese, Japanese or Korean speakers in Facebook groups. We estimate that one event takes 6 hours of posting, messages and checking. Students cannot tell which offers are safe or fair.</p></div>
+<div class="stackv" style="gap:10px"><h2 class="q">Our answer</h2><p>Students mark their free days and upload language proof. Agencies search by date and language, then invite a whole crew at once. Our target is 1 hour of work per event.</p></div></section>
+<section class="band stackv soft"><h2 class="q">Read the project</h2><ul class="pages">
+<li><a href="use-case/"><b>Use cases</b><span>What students, agencies and admins can do, and which actions need a login.</span></a></li>
+<li><a href="wireframe/"><b>Wireframes</b><span>Eleven screens, from login to the review after the event.</span></a></li>
+<li><a href="design-system/"><b>Design system</b><span>Colour, type and components, shown on two finished screens.</span></a></li>
+<li><a href="impact/"><b>Impact</b><span>Market size, expected share, operating cost, break-even point and the 1 hour target.</span></a></li></ul></section></main>
+<script>{
+const $=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('en-US');
+const face=(s,h)=>`<svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ffd23f"/><path d="M8 42a16 13 0 0 1 32 0 24 24 0 0 1-32 0" fill="#d6136b"/><path d="${h?'M12 34V20a12 12 0 0 1 24 0v14z':'M14 22a10 11 0 0 1 20 0z'}" fill="#1d1420"/><circle cx="24" cy="23" r="8.5" fill="${s}"/><path d="M15 20q9-1 12-6 2 5 6 6a9 9 0 0 0-18 0" fill="#1d1420"/></svg>`;
+const S=[['Ploy',{Chinese:'HSK 5',English:'B2'},[14,15,16],1],['Beam',{Chinese:'HSK 4'},[14,16],0],['Mind',{Japanese:'N2',English:'C1'},[14,15],1],['Non',{Korean:'TOPIK 4',Chinese:'HSK 4'},[14,15],0],['Fah',{English:'C1',Korean:'TOPIK 5'},[15,16],1],['Tan',{Japanese:'N3'},[14,16],0],['Mew',{Chinese:'HSK 6'},[14,16],1],['Ice',{English:'B2',Japanese:'N2'},[14,16],0]];
+const card=(s,l,on)=>`<div class="badge ${on?'on':''}">${face(['#f2c79c','#d9a273','#e8b888'][s[0].length%3],s[3])}<b>${s[0]}</b>${l} ${s[1][l]}<br><i>${on||'Free'}</i></div>`;
+$('crew').innerHTML=[S[0],S[6],S[1],S[3]].map(s=>card(s,'Chinese')).join('');
+}</script>
+</body></html>
